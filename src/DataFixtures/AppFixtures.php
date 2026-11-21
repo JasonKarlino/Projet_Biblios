@@ -7,7 +7,7 @@ use Doctrine\Persistence\ObjectManager;
 use App\Factory\AuteurFactory;
 use App\Factory\EditeurFactory;
 use App\Factory\LivreFactory;
-use App\Factory\UserFactory;
+use App\Factory\UtilisateurFactory;
 use App\Factory\CommentaireFactory;
 
 class AppFixtures extends Fixture
@@ -16,7 +16,7 @@ class AppFixtures extends Fixture
     {
         AuteurFactory::createMany(7);
         EditeurFactory::createMany(10);
-        UserFactory::createMany(2);
+        UtilisateurFactory::createMany(2);
         LivreFactory::createMany(20);
         // CommentaireFactory::createMany(10);
     }

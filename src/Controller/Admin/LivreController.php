@@ -46,9 +46,9 @@ final class LivreController extends AbstractController
         
         if ($form->isSubmitted() && $form->isValid()) {
 
-            $utilisateur = $livre->getUtilisateur();
+            $utilisateur = $livre->getCreatedBy();
             if(!$livre->getId() && $utilisateur instanceof Utilisateur){
-                $livre->setUtilisateur($utilisateur);
+                $livre->setCreatedBy($utilisateur);
             }   
 
             $quantite = $form->get('quantite')->getData();

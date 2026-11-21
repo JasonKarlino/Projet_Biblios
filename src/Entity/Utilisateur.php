@@ -62,13 +62,10 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $username = null;
 
-    #[ORM\ManyToOne(inversedBy: 'utilisateur')]
-    private ?Livre $livre = null;
-
     /**
      * @var Collection<int, Livre>
      */
-    #[ORM\OneToMany(targetEntity: Livre::class, mappedBy: 'utilisateur')]
+    #[ORM\OneToMany(targetEntity: Livre::class, mappedBy: 'createdBy')]
     private Collection $livres;
 
     #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]

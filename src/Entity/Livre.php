@@ -80,7 +80,7 @@ class Livre
     #[ORM\ManyToOne(inversedBy: 'livres')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Editeur $editeur = null;
-
+ 
     /**
      * @var Collection<int, Commentaire>
      */
@@ -119,7 +119,8 @@ class Livre
     private ?int $quantite = null;
 
     #[ORM\ManyToOne(inversedBy: 'livres')]
-    private ?Utilisateur $utilisateur = null;
+    #[ORM\JoinColumn(nullable: true)]
+    private ?Utilisateur $createdBy = null;
 
 
     public function __construct()
@@ -335,14 +336,14 @@ class Livre
         return $this;
     }
 
-    public function getUtilisateur(): ?Utilisateur
+    public function getCreatedBy(): ?Utilisateur
     {
-        return $this->utilisateur;
+        return $this->createdBy;
     }
 
-    public function setUtilisateur(?Utilisateur $utilisateur): static
+    public function setCreatedBy(?Utilisateur $createdBy): static
     {
-        $this->utilisateur = $utilisateur;
+        $this->$createdBy = $createdBy;
 
         return $this;
     }

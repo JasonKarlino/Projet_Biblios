@@ -27,9 +27,9 @@
                                 <!-- Product name-->
                                 <h5 class="fw-bolder">{{ livre.titre }}</h5>
                                 <!-- Product author-->
-                                {%for auteur in livre.auteurs%}
+                                {# {%for auteur in livre.auteurs%}
                                     <p class="small text-muted mb-2">{{ auteur.nomPrenom }}</p>
-                                {%endfor%}
+                                {%endfor%} #}
                                 <!-- Product category-->
                                 <div class="small text-muted text-uppercase mb-2">
                                     {{ livre.categorie is not null ? livre.categorie.getLabel() : 'Non classé' }}
