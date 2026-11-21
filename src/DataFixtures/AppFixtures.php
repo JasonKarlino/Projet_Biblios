@@ -14,10 +14,10 @@ class AppFixtures extends Fixture
 {
     public function load(ObjectManager $manager): void
     {
-        AuteurFactory::createMany(15);
+        AuteurFactory::createMany(7);
         EditeurFactory::createMany(10);
-        LivreFactory::createMany(25);
         UserFactory::createMany(2);
-        CommentaireFactory::createMany(10);
+        LivreFactory::createMany(20);
+        // CommentaireFactory::createMany(10);
     }
 }

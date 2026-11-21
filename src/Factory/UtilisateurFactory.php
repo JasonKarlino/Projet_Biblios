@@ -35,10 +35,11 @@ final class UtilisateurFactory extends PersistentObjectFactory
     {
         return [
             'email' => self::faker()->freeEmail(),
-            'firstName' => self::faker()->text(10),
-            'lastName' => self::faker()->text(10),
-            'password' => self::faker()->text(),
-            'roles' => [],
+            'firstName' => self::faker()->fistName(),
+            'lastName' => self::faker()->lastName(),
+            'username' => self::faker()->text(255),
+            'password' => $this->hasher->hashPassword(new User(), '@Akokarl4'),
+            'roles' => [self::faker()->randomElement(['ROLE_AJOUT_DE_LIVRE', 'ROLE_EDITION_DE_LIVRE', 'ROLE_ADMIN'])],
         ];
     }
 

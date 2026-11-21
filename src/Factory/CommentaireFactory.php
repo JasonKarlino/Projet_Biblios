@@ -40,7 +40,7 @@ final class CommentaireFactory extends PersistentObjectFactory
             'date_publication' => \DateTimeImmutable::createFromMutable(self::faker()->dateTime()),
             'livre' => LivreFactory::new(),
             'mailAuteur' => self::faker()->freeEmail(),
-            'nomAuteur' => self::faker()->text(20),
+            'nomAuteur' => self::faker()->text(255),
             'statut' => self::faker()->randomElement(CommentaireStatus::cases()),
         ];
     }

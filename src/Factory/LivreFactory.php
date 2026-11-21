@@ -4,6 +4,8 @@ namespace App\Factory;
 
 use App\Entity\Livre;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
+use App\Repository\LivreRepository;
+use App\Enum\LivreStatus;
 
 /**
  * @extends PersistentObjectFactory<Livre>
@@ -35,15 +37,16 @@ final class LivreFactory extends PersistentObjectFactory
     {
         return [
             'dateEdition' => \DateTimeImmutable::createFromMutable(self::faker()->dateTime()),
-            'editeur' => EditeurFactory::new(),
-            'auteurs' => AuteurFactory::new()->many(self::faker()->numberBetween(1, 3)),
             'isbn' => self::faker()->isbn13(),
             'etat' => self::faker()->randomElement(LivreStatus::cases()),
-            'image' => self::faker()->imageUrl(400, 600, 'books', true),
+            'image' => self::faker()->imageUrl(400, 600, 'couverture', true),
             'nombre_pages' => self::faker()->numberBetween(50, 2000),
             'prix' => self::faker()->numberBetween(2000, 10000),
             'synopsis' => self::faker()->paragraph(15),
             'titre' => self::faker()->sentence(3),
+            'editeur' => EditeurFactory::new(),
+            'auteurs' => AuteurFactory::new()->many(self::faker()->numberBetween(1, 3)),
+            'createdBy' => UtilisateurFactory::random(),
         ];
     }
 

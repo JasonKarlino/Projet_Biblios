@@ -38,8 +38,8 @@ final class AuteurFactory extends PersistentObjectFactory
             'date_naissance' => \DateTimeImmutable::createFromMutable(self::faker()->dateTime()),
             'date_deces' => \DateTimeImmutable::createFromMutable(self::faker()->dateTime()),
             'nationalite' => self::faker()->randomElement(NationaliteEnum::cases()),
-            'nomPrenom' => self::faker()->unique()->text(20),
-            'livres' => LivreFactory::new()->many(self::faker()->numberBetween(1, 3))
+            'nomPrenom' => self::faker()->unique()->text(255),
+            // 'livres' => LivreFactory::new()->many(self::faker()->numberBetween(1, 3))
         ];
     }
 
