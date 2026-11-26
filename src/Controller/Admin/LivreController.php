@@ -17,7 +17,7 @@ use Pagerfanta\Doctrine\ORM\QueryAdapter;
 final class LivreController extends AbstractController
 {
 
-    #[Route('/livres', name: 'app_admin_livre_index')]
+    #[Route('/catalogue/livres', name: 'app_admin_livre_index')]
     public function index(Request $request, LivreRepository $livreRepository): Response
     {
         $livres = Pagerfanta::createForCurrentPageWithMaxPerPage(
@@ -68,7 +68,7 @@ final class LivreController extends AbstractController
         ]);
     }
 
-    #[Route('/admin/livre/{id}', name: 'app_admin_livre_show', methods: ['GET'], requirements: ['id' => '\d+'])]
+    #[Route('/catalogue/livre/{id}', name: 'app_admin_livre_show', methods: ['GET'], requirements: ['id' => '\d+'])]
     public function show(Livre $livre): Response
     {
         return $this->render('admin/livre/show.html.twig', [

@@ -4,25 +4,40 @@
 {% block title %}Liste d'éditeurs{% endblock %}
 
 {% block body %}
-    <section class="container px-4">
-        <h1>Liste d'éditeurs</h1>
+<section class="container px-4">
+    <h1>Liste d'éditeurs</h1>
 
-        <ul class="list-group list-group-flush">
-            {% for editeur in editeurs %}
-                <div class="card mb-1">
-                    <div class="card-body">
-                        <div class="card-title d-flex justify-content-between">
-                            <a href="{{ path('app_admin_editeur_show', {id: editeur.id}) }}" class="stretched-link link-dark">
-                                <h4 class="mb-1">{{ editeur.nomPrenom }}</h4>
-                            </a>
-                            <small class="text-muted">Identifiant : {{ editeur.id }}</small>
-                        </div>
-                    </div>
+    <ul class="list-group list-group-flush mt-3">
+        {% for editeur in editeurs %}
+            <li class="list-group-item d-flex align-items-center justify-content-between px-0">
+                <h4 class="mb-0">{{ editeur.nomPrenom }}</h4>
+                <div class="d-flex align-items-center gap-3">
+                    <a href="{{ path('app_admin_editeur_show', {id: editeur.id}) }}"
+                       class="link-dark"
+                       aria-label="Voir les détails de {{ editeur.nomPrenom }}"
+                       title="Voir les détails">
+                        <i class="bi bi-eye" style="color:gold" aria-hidden="true"></i>
+                    </a>
+                    <a href="{{ path('app_admin_editeur_edit', {id: editeur.id}) }}"
+                       class="link-dark"
+                       aria-label="Modifier {{ editeur.nomPrenom }}"
+                       title="Modifier">
+                        <i class="bi bi-pencil" style="color:blue" aria-hidden="true"></i>
+                    </a>
+                    <button type="button"
+                            class="btn btn-link link-dark p-0"
+                            aria-label="Supprimer {{ editeur.nomPrenom }}"
+                            title="Supprimer">
+                        <i class="bi bi-trash" style="color:red" aria-hidden="true"></i>
+                    </button>
                 </div>
-            {% else %}
-                <li>Aucun enregistrement en base de données.</li>
-            {% endfor %}
-        </ul>
+            </li>
+        {% else %}
+            <li class="list-group-item px-0">Aucun enregistrement en base de données.</li>
+        {% endfor %}
+    </ul>
+    <div class="mt-3">
         {{ pagerfanta(editeurs) }}
-    </section>
+    </div>
+</section>
 {% endblock %}
