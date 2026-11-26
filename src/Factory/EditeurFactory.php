@@ -34,7 +34,7 @@ final class EditeurFactory extends PersistentObjectFactory
     protected function defaults(): array|callable
     {
         return [
-            'nomPrenom' => self::faker()->unique()->text(255),
+            'nomPrenom' => self::faker()->firstName().' '.self::faker()->lastName(),
             // 'livres' => LivreFactory::new()->many(self::faker()->numberBetween(1, 3)),
         ];
     }

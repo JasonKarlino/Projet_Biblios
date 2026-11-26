@@ -343,7 +343,7 @@ class Livre
 
     public function setCreatedBy(?Utilisateur $createdBy): static
     {
-        $this->$createdBy = $createdBy;
+        $this->createdBy = $createdBy;
 
         return $this;
     }
