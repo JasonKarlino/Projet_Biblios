@@ -14,7 +14,7 @@ use Pagerfanta\Pagerfanta;
 use Pagerfanta\Doctrine\ORM\QueryAdapter;
 
 #[Route('/admin/auteur')]
-final class AuteurController extends AbstractController
+final class AuteurController extends AbstractController 
 {
     #[Route('', name: 'app_admin_auteur_index', methods: ['GET'])]
     public function index(AuteurRepository $auteurRepository, Request $request): Response
