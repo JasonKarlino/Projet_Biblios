@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Repository\LivreRepository;
 use App\Enum\LivreStatus;
 use App\Enum\CategorieEnum;
+use App\Enum\LangueEnum;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -106,7 +107,7 @@ class Livre
     )]
     private ?int $prix = null;
 
-    #[ORM\Column(length: 255, nullable: true, enumType: CategorieEnum::class)]
+    #[ORM\Column(length: 255, nullable: false, enumType: CategorieEnum::class)]
     private ?CategorieEnum $categorie = null;
 
     #[ORM\Column(nullable: true)]
@@ -121,6 +122,19 @@ class Livre
     #[ORM\ManyToOne(inversedBy: 'livres')]
     #[ORM\JoinColumn(nullable: true)]
     private ?Utilisateur $createdBy = null;
+
+    #[ORM\Column(nullable: false)]
+    #[Assert\NotBlank(message: "Le poids du livre ne peut pas être vide.")]
+    #[Assert\Positive(message: "Le poids doit être un nombre positif.")]
+    #[Assert\Type(
+        type: 'integer',
+        message: "Le poids doit être un nombre entier."
+    )]
+    private ?int $poids = null;
+
+    #[ORM\Column(length: 255, nullable: true, enumType: LangueEnum::class)]
+    #[Assert\NotBlank(message:"La langue du livre est requise")]
+    private ?LangueEnum $langue = null;
 
 
     public function __construct()
@@ -344,6 +358,30 @@ class Livre
     public function setCreatedBy(?Utilisateur $createdBy): static
     {
         $this->createdBy = $createdBy;
+
+        return $this;
+    }
+
+    public function getPoids(): ?int
+    {
+        return $this->poids;
+    }
+
+    public function setPoids(?int $poids): static
+    {
+        $this->poids = $poids;
+
+        return $this;
+    }
+
+    public function getLangue(): ?LangueEnum
+    {
+        return $this->langue;
+    }
+
+    public function setLangue(?LangueEnum $langue): static
+    {
+        $this->langue = $langue;
 
         return $this;
     }

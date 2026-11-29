@@ -50,6 +50,14 @@
                                 <td>{{ livre.nombrePages }}</td>
                             </tr>
                             <tr>
+                                <th scope="row">Langue</th>
+                                <td>{{ livre.langue is not null ? livre.langue.getLabel() : 'Non renseignée' }}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Poids</th>
+                                <td>{{ livre.poids }} g</td>
+                            </tr>
+                            <tr>
                                 <th scope="row">Prix</th>
                                 <td>{{ livre.prix }} FCFA</td>
                             </tr>

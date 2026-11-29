@@ -7,6 +7,7 @@ use App\Entity\Editeur;
 use App\Entity\Livre;
 use App\Enum\LivreStatus;
 use App\Enum\CategorieEnum;
+use App\Enum\LangueEnum;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\NumberType;
@@ -93,6 +94,18 @@ class LivreType extends AbstractType
                 'attr' => [
                     'placeholder' => 'Entrez la quantité du livre',
                 ],
+            ])
+            ->add('poids', NumberType::class, [
+                'attr' => [
+                    'placeholder' => 'Poids du livre'
+                ]
+            ])
+            ->add('langue', EnumType::class, [
+                'class' => LangueEnum::class,
+                'choice_label' => fn(LangueEnum $choice) => $choice->getLabel(),
+                'placeholder' => 'Sélectionnez une langue',
+                'expanded' => false,
+                'multiple' => false,
             ])
             ->add('editeur', EntityType::class, [
                 'class' => Editeur::class,
