@@ -34,13 +34,24 @@ final class AuteurFactory extends PersistentObjectFactory
     #[\Override]
     protected function defaults(): array|callable
     {
-        return [
-            'date_naissance' => \DateTimeImmutable::createFromMutable(self::faker()->dateTime()),
-            'date_deces' => \DateTimeImmutable::createFromMutable(self::faker()->dateTime()),
-            'nationalite' => self::faker()->randomElement(NationaliteEnum::cases()),
-            'nomPrenom' => self::faker()->unique()->text(255),
-            // 'livres' => LivreFactory::new()->many(self::faker()->numberBetween(1, 3))
-        ];
+        return function (): array {
+            $dateNaissance = \DateTimeImmutable::createFromMutable(
+                self::faker()->dateTimeBetween('-30 years', '-1 day')
+            );
+
+            return [
+                'date_naissance' => $dateNaissance,
+                'date_deces' => \DateTimeImmutable::createFromMutable(
+                    self::faker()->dateTimeBetween(
+                        $dateNaissance->modify('+1 second')->format('Y-m-d H:i:s'),
+                        'now'
+                    )
+                ),
+                'nationalite' => self::faker()->randomElement(NationaliteEnum::cases()),
+                'nomPrenom' => self::faker()->firstName().' '.self::faker()->lastName(),
+                // 'livres' => LivreFactory::new()->many(self::faker()->numberBetween(1, 3))
+            ];
+        };
     }
 
     /**
